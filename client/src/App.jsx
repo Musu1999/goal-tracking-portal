@@ -6,6 +6,16 @@ function App() {
   const [weightage, setWeightage] = useState("");
 
   const handleSubmit = () => {
+    if (weightage < 10) {
+      alert("Minimum weightage should be 10%");
+      return;
+    }
+
+    if (weightage > 100) {
+      alert("Weightage cannot exceed 100%");
+      return;
+    }
+
     alert("Goal Submitted Successfully");
   };
 
@@ -19,7 +29,9 @@ function App() {
         fontFamily: "Arial",
       }}
     >
-      <h1>Goal Tracking Portal</h1>
+      <h1 style={{ textAlign: "center", fontSize: "50px" }}>
+        Goal Tracking Portal
+      </h1>
 
       <div
         style={{
@@ -28,6 +40,8 @@ function App() {
           borderRadius: "10px",
           width: "400px",
           marginTop: "30px",
+          marginLeft: "auto",
+          marginRight: "auto",
         }}
       >
         <h2>Create Goal</h2>
@@ -37,6 +51,15 @@ function App() {
           placeholder="Goal Title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "10px",
+            marginTop: "10px",
+          }}
+        />
+
+        <textarea
+          placeholder="Goal Description"
           style={{
             width: "100%",
             padding: "10px",
@@ -55,6 +78,19 @@ function App() {
             marginTop: "10px",
           }}
         />
+
+        <select
+          style={{
+            width: "100%",
+            padding: "10px",
+            marginTop: "10px",
+          }}
+        >
+          <option>Numeric</option>
+          <option>Percentage</option>
+          <option>Timeline</option>
+          <option>Zero Based</option>
+        </select>
 
         <input
           type="number"
@@ -77,6 +113,7 @@ function App() {
             color: "white",
             border: "none",
             borderRadius: "5px",
+            cursor: "pointer",
           }}
         >
           Submit Goal
